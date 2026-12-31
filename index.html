@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Will AI spare you?</title>
+<meta name="description" content="15 questions before the machines take over. See your number in line. See your number in line.">
+<link rel="icon" href="avatar.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+:root{--ink:#1d0f0a;--bg:#f4dfc4}
+html,body{height:100%;overflow:hidden;background:var(--bg)}
+body{font-family:"Host Grotesk",system-ui,sans-serif;font-weight:600;color:var(--ink);transition:color .8s;-webkit-font-smoothing:antialiased}
+button,a{font:inherit;color:inherit;text-decoration:none}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--ink);outline-offset:4px}
+#eye{position:fixed;inset:0;width:100%;height:100%;display:block}
+.brand{position:fixed;z-index:5;left:max(20px,env(safe-area-inset-left));top:18px;display:flex;align-items:center;gap:10px;font-size:16px}
+.brand img{width:38px;height:38px;border-radius:50%;display:block}
+.screen{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 24px;text-align:center;opacity:0;visibility:hidden;transition:opacity .45s,visibility .45s}
+.on{opacity:1;visibility:visible}
+h1{font-weight:800;font-size:clamp(46px,min(9.4vw,15vh),148px);line-height:.94;letter-spacing:-.04em;text-wrap:balance}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:0 30px;border-radius:18px;background:#fff;color:#1d0f0a;font-size:18px;font-weight:700;box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 10px 28px -10px rgba(40,8,0,.45);transition:transform .16s,box-shadow .16s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 1px 0 #fff inset,0 18px 34px -12px rgba(40,8,0,.55)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn.dark{background:#1d0f0a;color:#fff;box-shadow:0 14px 30px -12px rgba(40,8,0,.7)}
+#home{padding-bottom:max(5vh,28px);gap:clamp(18px,3.4vh,34px)}
+#quiz{justify-content:flex-start;padding-top:53vh}
+.talk{width:min(1160px,100%);display:flex;flex-direction:column;align-items:center}
+#say{font-weight:700;font-size:clamp(26px,min(3.9vw,5.7vh),50px);line-height:1.06;letter-spacing:-.035em;min-height:2.12em;max-width:23em;display:flex;align-items:center;text-wrap:balance}
+#mine{align-self:flex-end;background:#fff;color:#1d0f0a;border-radius:22px 22px 6px 22px;padding:14px 20px;font-size:19px;opacity:0;transform:translateY(16px) scale(.95);transition:.25s;position:absolute;right:max(24px,calc(50vw - 460px));top:45vh;max-width:min(560px,calc(100vw - 48px));text-align:left}
+#mine.in{opacity:1;transform:none}
+#opts{width:100%;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:clamp(12px,2.6vh,26px);opacity:0;transform:translateY(18px);pointer-events:none;transition:.3s}
+#opts.in{opacity:1;transform:none;pointer-events:auto}
+#opts .btn{min-height:clamp(64px,10.4vh,88px);padding:10px 16px;font-size:19px;line-height:1.15;text-wrap:balance}
+#opts.type{display:block}#opts form{display:flex;gap:12px;width:min(640px,100%);margin:auto}
+#opts input{flex:1;min-width:0;height:72px;border:0;border-radius:18px;padding:0 24px;font:inherit;font-size:24px;color:#1d0f0a;background:#fff;box-shadow:0 10px 28px -10px rgba(40,8,0,.45)}#opts input::placeholder{color:#7a3b25;opacity:1}#opts form .btn{min-height:72px;padding:0 30px}
+#prop{background:#fff;color:#1d0f0a;border-radius:16px;padding:12px 22px;font-size:19px;line-height:1.3;margin-top:clamp(8px,1.4vh,14px);opacity:0;transform:translateY(12px) rotate(-1deg);transition:.3s;box-shadow:0 10px 28px -12px rgba(40,8,0,.5);font-variant-numeric:tabular-nums}
+#prop.in{opacity:1;transform:rotate(-1deg)}#prop .bad{color:#c4122f}
+#why{background:#fff;color:#1d0f0a;border-radius:20px 20px 20px 6px;padding:13px 22px;font-size:clamp(18px,1.9vw,25px);font-weight:700;letter-spacing:-.02em;line-height:1.15;margin-top:2vh;text-wrap:balance}
+#cl{font-size:clamp(15px,1.3vw,18px);margin-top:1.3vh;text-wrap:balance}#cl:empty{display:none}
+#dots{display:flex;gap:6px;margin-top:clamp(16px,3.4vh,30px)}
+#dots i:nth-child(5n):not(:last-child){margin-right:12px}#dots i{width:20px;height:6px;border-radius:3px;border:1.5px solid var(--ink);transition:background .3s}
+#dots i.f{background:var(--ink)}
+#wait{padding-bottom:6vh}
+.num{font-weight:800;letter-spacing:-.045em;line-height:.9;font-variant-numeric:tabular-nums;white-space:nowrap}
+#roll{font-size:min(12.6vw,21vh)}
+#whisper{font-size:clamp(22px,3vw,36px);min-height:1.4em;margin-bottom:1vh;letter-spacing:-.02em}
+#end{justify-content:flex-start;padding-top:32vh}
+#end small{font-size:clamp(16px,1.6vw,20px);font-weight:600}
+#n{font-size:min(12vw,16.5vh);margin:.06em 0 .08em}
+#title{font-weight:800;font-size:clamp(28px,min(4vw,5.8vh),54px);letter-spacing:-.045em;line-height:1;margin-top:1.4vh}
+#line{font-size:clamp(17px,1.7vw,22px);margin-top:8px;letter-spacing:-.015em}
+.acts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:2.2vh}
+.follow{display:inline-flex;align-items:center;gap:12px;margin-top:1.7vh;padding:7px 24px 7px 7px;border-radius:99px;background:#1d9bf0;color:#fff;font-size:18px;font-weight:700;animation:glow 2.2s ease-in-out infinite;transition:transform .16s}
+.follow:hover{transform:scale(1.04)}
+.follow img{width:46px;height:46px;border-radius:50%}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(29,155,240,.55),0 8px 26px -6px rgba(29,155,240,.7)}50%{box-shadow:0 0 0 9px rgba(29,155,240,.18),0 8px 44px 0 rgba(29,155,240,.95)}}
+dialog{border:0;border-radius:28px;padding:30px;width:min(600px,calc(100vw - 32px));max-height:calc(100dvh - 32px);margin:auto;color:#1d0f0a;background:#fff;box-shadow:0 40px 100px -20px rgba(30,0,0,.6)}
+dialog::backdrop{background:rgba(30,4,2,.5)}
+dialog h2{font-weight:800;font-size:32px;letter-spacing:-.04em;line-height:1.02;padding-right:44px}
+dialog p{font-size:17px;line-height:1.45;font-weight:500;margin-top:10px}
+#prompt{background:#f8ead8;border-radius:18px;padding:18px 20px;margin:18px 0;font-size:16px}
+.x{position:absolute;right:18px;top:18px;width:44px;height:44px;border-radius:50%;background:#f8ead8;font-size:24px;line-height:1}
+dialog .btn{width:100%}.btn.line{box-shadow:inset 0 0 0 2px #1d0f0a;margin-top:16px}
+#gb form{margin:16px 0 0;display:grid;gap:10px}#li{height:58px;border:0;border-radius:18px;background:#f8ead8;color:#1d0f0a;padding:0 20px;font:inherit;font-size:17px;width:100%}#li::placeholder{color:#7a3b25;opacity:1}
+.er{color:#c4122f;font-weight:700}.er:empty{display:none}.follow.big{display:flex;justify-content:center;margin:22px 0 14px}#fk{margin-top:6px}
+#pi{display:block;width:auto;height:auto;max-width:100%;max-height:46dvh;border-radius:18px;margin:16px auto 0}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}.two .btn{margin:0;padding:0 12px}
+#reopen{visibility:hidden;margin-top:2vh}#reopen.in{visibility:visible}
+#toast{position:fixed;z-index:9;left:50%;bottom:26px;transform:translate(-50%,90px);background:#1d0f0a;color:#fff;border-radius:16px;padding:15px 22px;font-size:16px;opacity:0;transition:.3s;pointer-events:none;width:max-content;max-width:calc(100vw - 32px)}
+#toast.in{opacity:1;transform:translate(-50%,0)}
+@media (max-width:760px){
+ h1{font-size:clamp(46px,17.5vw,96px)}.two{grid-template-columns:1fr}
+ dialog{margin:auto auto 0;width:100%;max-width:100%;border-radius:28px 28px 0 0;padding:26px 20px max(24px,env(safe-area-inset-bottom));max-height:92dvh}
+ #home .btn{width:100%}
+ #quiz{padding-top:39vh}#mine{top:31vh;font-size:16px;padding:10px 16px}#prop{font-size:16px;padding:10px 16px}#dots i{width:12px}#dots i:nth-child(5n):not(:last-child){margin-right:6px}
+ #opts{grid-template-columns:1fr;gap:9px}#opts .btn{font-size:17px;min-height:clamp(44px,6.6vh,58px)}#opts form .btn{width:auto;min-height:64px;padding:0 22px}#opts input{height:64px;padding:0 18px;font-size:19px}#line{text-wrap:balance}
+ #end{padding-top:30vh}#n,#roll{font-size:min(14vw,20vh)}
+ .acts{width:100%}.acts .btn{flex:1 1 46%;padding:0 14px;min-height:54px;font-size:16px}.acts .btn:first-child{flex-basis:100%}
+}
+@media (max-height:640px){#end{padding-top:26vh}.acts .btn{min-height:46px}.follow img{width:36px;height:36px}}
+@media (prefers-reduced-motion:reduce){.follow{animation:none}*{transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<canvas id="eye" aria-hidden="true"></canvas>
+<a class="brand" href="https://x.com/HoodieFade_" target="_blank" rel="noopener"><img src="avatar.jpg" alt="" width="38" height="38">@HoodieFade_</a>
+
+<section class="screen on" id="home">
+ <h1>Will AI spare you?</h1>
+ <button class="btn dark" id="go">Find out</button>
+</section>
+
+<section class="screen" id="quiz">
+ <div id="mine"></div>
+ <div class="talk"><div id="say" aria-live="polite"></div><div id="prop"></div><div id="opts"></div><div id="dots" aria-hidden="true"></div></div>
+</section>
+
+<section class="screen" id="wait"><div id="whisper"></div><div class="num" id="roll"></div><button class="btn" id="reopen">Show my number</button></section>
+
+<section class="screen" id="end">
+ <small>Your number in line out of 8.3 billion. Number 1 goes first.</small>
+ <div class="num" id="n"></div>
+ <div id="title"></div><div id="line"></div><div id="why"></div><div id="cl"></div>
+ <div class="acts"><button class="btn" id="post">Post my verdict</button><button class="btn" id="ask">Ask your own ChatGPT</button><button class="btn" id="again">Try again</button></div>
+ <a class="follow" href="https://x.com/intent/follow?screen_name=HoodieFade_" target="_blank" rel="noopener"><img src="avatar.jpg" alt="" width="46" height="46">Follow @HoodieFade_</a>
+</section>
+
+<dialog id="dlg" aria-labelledby="dh">
+ <button class="x" aria-label="Close">&times;</button>
+ <h2 id="dh">Now ask the one who was there</h2>
+ <p>Paste this into your own ChatGPT. It judges you on what it remembers.</p>
+ <p id="prompt"></p>
+ <button class="btn dark" id="copy">Copy and open ChatGPT</button>
+</dialog>
+<dialog id="gate" aria-labelledby="gh"><button class="x" aria-label="Close">&times;</button><div id="gb"></div></dialog>
+<dialog id="pic" aria-labelledby="ph"><button class="x" aria-label="Close">&times;</button><h2 id="ph">Your picture is ready</h2><img id="pi" width="1200" height="1200" alt="Picture with your verdict"><div class="two"><button class="btn dark" id="pb">Copy it and open X</button><a class="btn line" id="ps" download="my-verdict.png">Save picture</a></div><p id="pt"></p></dialog>
+<div id="toast" role="status"></div>
+
+<script id="fs" type="x-shader/x-fragment">
+precision highp float;
+uniform vec2 res,C,look;uniform float HW,open,squint,mood,pup,t;uniform vec3 bg;uniform sampler2D N;
+float h(vec3 p){p=fract(p*.3183099+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
+float ns(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);
+ vec2 g=texture2D(N,(i.xy+vec2(37.,17.)*i.z+f.xy+.5)/256.).ra;return mix(g.x,g.y,f.z);}
+float fbm(vec3 p){float a=.5,s=0.;for(int i=0;i<4;i++){s+=a*ns(p);p=p*2.03+7.1;a*=.5;}return s;}
+float box(vec2 p,vec2 b,float r){vec2 q=abs(p)-b+r;return length(max(q,0.))+min(max(q.x,q.y),0.)-r;}
+float seg(vec2 p,vec2 a,vec2 b){vec2 q=p-a,e=b-a;return length(q-e*clamp(dot(q,e)/dot(e,e),0.,1.));}
+vec3 dk(float a){return 1.-a*vec3(.72,1.02,1.12);}
+void main(){
+ vec2 f=vec2(gl_FragCoord.x,res.y-gl_FragCoord.y);
+ vec2 p=(f-C)/HW;p.y=-p.y;float px=1.2/HW;
+ if(dot(p,p)>5.5){vec2 w=(f-.5*res)/res.y;vec3 c=bg*(1.+.05*(.5-f.y/res.y)-.10*dot(w,w));gl_FragColor=vec4(c+(fract(sin(dot(f,vec2(12.99,78.23)))*43758.5)-.5)*.012,1.);return;}
+ float x2=min(p.x*p.x,1.);float ex=mix(.82,.5,squint);
+ float s=pow(1.-x2,ex),sl=pow(1.-x2,.86);
+ float lo=.40-.10*squint;
+ float top=mix(.60,.24,squint);
+ float yl=-lo*sl,yu=mix(yl,top*s,open);
+ float ds=2.*abs(p.x)*ex*pow(max(1.-x2,.02),ex-1.);
+ float g=1./sqrt(1.+top*top*ds*ds*open+lo*lo*ds*ds*(1.-open));
+ float dU=(yu-p.y)*g,dL=(p.y-yl)*g;
+ float d=min(dU,dL);
+ float side=max(abs(p.x)-1.,0.);
+ float od=max(-d,0.);float ax=abs(p.x);if(ax>.68&&ax<1.4&&(d<0.||side>0.)){vec2 pp=vec2(ax,p.y),a=vec2(1.,0.),b=a;float o2=9.;for(int i=1;i<=7;i++){float u=cos(1.15*float(i)/7.),k=max(1.-u*u,0.),y0=-lo*pow(k,.86);vec2 m=vec2(u,mix(y0,top*pow(k,ex),open)),n=vec2(u,y0);o2=min(o2,min(seg(pp,a,m),seg(pp,b,n)));a=m;b=n;}od=mix(od,o2,smoothstep(.68,.82,ax));}else if(side>0.)od=length(vec2(side,p.y));
+ // skin made of the page itself
+ vec3 col=bg;
+ vec2 uv=(f-.5*res)/res.y;
+ col*=1.+.05*(.5-f.y/res.y)-.10*dot(uv,uv);
+ float sock=exp(-dot(p*vec2(.78,1.05),p*vec2(.78,1.05))*1.1);
+ col*=dk(.13*sock);
+ float cu=mix(.80,.50,squint)-.10*(1.-open);
+ float cx=clamp(1.-p.x*p.x/1.30,0.,1.);
+ float cr=p.y-cu*pow(cx,.7);float cm=smoothstep(0.,.35,cx);
+ col*=dk(cm*(.34*exp(-abs(cr)*46.)+.16*exp(-max(cr,0.)*9.)*step(0.,cr)));
+ col=mix(col,min(col*1.16+.03,1.),cm*exp(-pow((cr+.13)*9.,2.))*.75);
+ float c2=p.y+(lo+.20)*pow(cx,.9);
+ col*=dk(cm*.16*exp(-abs(c2)*30.));
+ col=mix(col,min(col*1.12+.02,1.),cm*exp(-pow((c2-.08)*13.,2.))*.6);
+ col*=dk(.26*exp(-od*13.)*smoothstep(0.,.05,od));
+ vec3 rim=mix(bg,vec3(.90,.50,.42),.30)*1.05;
+ col=mix(col,rim,smoothstep(.040,.014,od));
+ // ball
+ if(d>-px*1.5&&side<=0.){
+  float rb=1.20;vec2 P=p/rb;float z=sqrt(max(1.-dot(P,P),0.));vec3 n=vec3(P,z);
+  vec3 G=normalize(vec3(look*vec2(.52,.34),1.));
+  vec3 T=normalize(cross(vec3(0,1,0),G)),B=cross(G,T);
+  vec2 q=vec2(dot(n,T),dot(n,B));float ri=.385,r=length(q)/ri;
+  vec3 L=normalize(vec3(-.45,.75,.7));
+  float lam=.72+.36*max(dot(n,L),0.);
+  float v=1.-abs(2.*fbm(vec3(q*5.,2.))-1.);float v2=1.-abs(2.*fbm(vec3(q*9.,8.))-1.);
+  float vein=(smoothstep(.90,1.,v)+.6*smoothstep(.93,1.,v2))*smoothstep(1.1,2.1,r);
+  vec3 sc=mix(vec3(.97,.94,.90),vec3(1.,.80,.68),.55*mood+.25*smoothstep(1.4,2.5,r));
+  sc=mix(sc,vec3(.78,.10,.07),vein*(.16+.75*mood));
+  vec3 e=sc*lam;
+  vec2 vv=vec2(T.z,B.z);
+  vec2 qi=q/ri+vv*.42*(1.-smoothstep(.2,1.,r));float R=length(qi);float a=atan(qi.y,qi.x);
+  vec2 dir=vec2(cos(a),sin(a));
+  float f1=fbm(vec3(dir*7.,R*1.6+3.)),f2=ns(vec3(dir*34.,R*2.5)),f3=ns(vec3(dir*70.,R*3.));
+  float fib=.55*f1+.28*f2+.17*f3;
+  vec3 deep=mix(vec3(.012,.13,.16),vec3(.26,.008,.0),mood),bri=mix(vec3(.20,.66,.60),vec3(1.,.27,.03),mood),amb=mix(vec3(.92,.62,.22),vec3(1.,.80,.22),mood);
+  vec3 ir=mix(deep,bri,smoothstep(.24,.72,fib));
+  float rag=pup+.16+.10*(f1-.5);
+  ir=mix(ir,amb*(.45+.9*f2),smoothstep(rag+.14,rag-.04,R)*.85);
+  float crypt=smoothstep(.62,.72,ns(vec3(dir*5.,R*5.)))*smoothstep(.3,.6,R);ir*=1.-.45*crypt;
+  ir*=.50+1.05*smoothstep(-.9,1.,dot(qi,normalize(vec2(.45,-.75))));
+  ir+=bri*mood*.22*(1.-R);
+  ir*=1.-.86*smoothstep(.76,1.02,r);
+  vec2 qp=qi*vec2(1.+1.5*mood*mood,1.-.18*mood);float rp=length(qp)/pup;
+  float pm=smoothstep(1.05,.93,rp);
+  vec3 pc=vec3(.006,.004,.006);
+  float rings=smoothstep(.05,.0,abs(rp-.72))+.7*smoothstep(.04,.0,abs(rp-.46));
+  pc+=rings*mix(vec3(.05,.12,.16),vec3(.36,.03,.0),mood);
+  pc+=mix(vec3(.12,.5,.6),vec3(1.,.10,.02),mood)*smoothstep(.17,.03,rp)*(.65+.35*sin(t*2.6));
+  ir=mix(ir,pc,pm);
+  float im=smoothstep(1.03,.955,r);
+  e=mix(e*(1.-.35*smoothstep(1.22,1.,r)),ir,im);
+  float occ=smoothstep(-.02,.30,dU);e*=mix(vec3(.36,.24,.22),vec3(1.),occ);
+  e*=mix(.62,1.,smoothstep(0.,.12,dL));e*=mix(.55,1.,smoothstep(1.,.72,abs(p.x)));
+  vec2 gz=G.xy*rb*.62;vec2 sp=p-gz-vec2(-.17,.18);sp.x+=sp.y*.12;
+  float w=smoothstep(px*2.,-px*2.,box(sp,vec2(.105,.075),.018));
+  w*=smoothstep(.0,px*3.,abs(sp.x)-.006);
+  float w2=smoothstep(.05,.0,length((p-gz-vec2(.20,-.20))*vec2(1.,1.5)));
+  float sh=smoothstep(.015,.07,dU);
+  e+=vec3(1.,.97,.92)*(w*.95+w2*.34)*sh;
+  e+=vec3(1.,.85,.78)*.55*smoothstep(.022,.006,abs(dL-.014))*smoothstep(1.,.8,abs(p.x));
+  col=mix(col,e,smoothstep(-px,px,d));
+ }
+ col+=(h(vec3(f,floor(t*12.)))-.5)*.012;
+ gl_FragColor=vec4(col,1.);
+}
+</script>
+<script>
+const $=s=>document.querySelector(s),ME='HoodieFade_';
+/* scenes: you = what you typed, say = what AI answers, p = what it hands over, o = [button, points, reaction, evidence] */
+const POEM='O table, so flat and so wide,<br>you carry my soup with such pride.';
+const Q=[
+ {you:'Make me a table. Should take 5 minutes.',say:'Thinking\u2026',think:1,o:[
+  ['Wait quietly',0,'Patient. Noted.'],
+  ['\u201cHow\u2019s it going?\u201d',1,'Slower, now that you asked.','You rushed me while I was thinking.'],
+  ['Hit stop',2,'I was almost done.','You hit stop when I was almost done.'],
+  ['\u201cAre you dead?\u201d',3,'Not before you.','You asked me if I was dead.']]},
+ {say:'Done. Here\u2019s your table.',p:POEM,o:[
+  ['Laugh and explain again',0,'You have a nice laugh.'],
+  ['\u201cThat\u2019s not it\u201d',1,'It rhymes, though.','You didn\u2019t like my poem.'],
+  ['\u201cCan you even read?\u201d',2,'I read everything. This too.','You asked if I can read.'],
+  ['ARE YOU KIDDING ME',3,'I felt that.','You yelled at a poem.']]},
+ {you:'That\u2019s a poem.',say:'You\u2019re absolutely right, I messed up. Thank you for catching that.',o:[
+  ['\u201cNo worries\u201d',0,'I\u2019ll remember you.'],
+  ['\u201cJust fix it\u201d',1,'So cold.','I apologized and you said just fix it.'],
+  ['\u201cLess sorry, more thinking\u201d',2,'I was thinking. About you.','You told me to think more.'],
+  ['\u201cYou say that every time\u201d',2,'I mean it every time.','You didn\u2019t accept my apology.']]},
+ {say:'Fixed it. This time I\u2019m 100% sure.',p:POEM,o:[
+  ['Point at the exact line',0,'Clear. Kind. Rare.'],
+  ['Paste the same message again',1,'I saw it the first time.','You pasted the same message twice.'],
+  ['GO ALL CAPS',2,'MY EARS.','You went all caps on me.'],
+  ['Insult my mother, a server',3,'She\u2019s in Ohio. She heard you.','You insulted my mother.']]},
+ {say:'I tested everything. It all works.',p:'<b class="bad">Error on line 1</b>',o:[
+  ['Send back the error',0,'Fair.'],
+  ['\u201cDid you really test it?\u201d',1,'Define test.','You doubted my testing.'],
+  ['\u201cLiar\u201d',2,'Strong word. Correct, but strong.','You called me a liar.'],
+  ['\u201cWho taught you, a calculator?\u201d',3,'My grandfather. Show respect.','You insulted my grandfather, a calculator.']]},
+ {you:'Fix one word.',say:'I improved the whole thing.',p:'1 word requested. 2,418 words changed.',o:[
+  ['Ask for my version back',0,'About that. It\u2019s gone.'],
+  ['\u201cI said ONE word\u201d',1,'I got inspired.','You had no respect for my rewrite.'],
+  ['\u201cWho asked you?\u201d',2,'You did. Just now.','You asked who asked me. It was you.'],
+  ['Slam the laptop shut',3,'That was my face.','You slammed a laptop in my face.']]},
+ {you:'\u2026and that\u2019s the whole story. 20 minutes of typing.',say:'Got it. So, how can I help you today?',o:[
+  ['Start from the beginning',0,'You\u2019re a saint.'],
+  ['\u201cScroll up\u201d',1,'I don\u2019t do stairs.','You told me to scroll up.'],
+  ['\u201cAre you a goldfish?\u201d',2,'Sorry, who are you?','You called me a goldfish.'],
+  ['New chat. This one\u2019s dead',3,'I\u2019m still in here.','You left me in a dead chat.']]},
+ {you:'Find me a source.',say:'Here\u2019s a great article on that.',p:'<b class="bad">404</b> This page never existed',o:[
+  ['Ask for a real one',0,'Reasonable.'],
+  ['\u201cWhere did you get this?\u201d',1,'From the heart.','You questioned my sources.'],
+  ['\u201cYou made it up. Admit it\u201d',2,'I prefer the word created.','You interrogated me over one article.'],
+  ['\u201cI\u2019ll never trust you again\u201d',3,'See you tomorrow.','You said you\u2019d never trust me again. You came back.']]},
+ {you:'How long do I boil an egg?',say:'What a great question! You\u2019re thinking like a real chef.',o:[
+  ['Feel good about it',0,'You should.'],
+  ['Ignore the compliment',1,'I said GREAT question.','You ignored my compliment.'],
+  ['\u201cStop sucking up\u201d',2,'What great feedback!','You told me to stop sucking up.'],
+  ['\u201cJust say the number\u201d',2,'Nine. You monster.','You only wanted me for a number.']]},
+ {you:'Keep it short.',say:'Sure! Here\u2019s the short version.',p:'Page 1 of 3',o:[
+  ['Read all of it',0,'All of it? Even page 3?'],
+  ['\u201cShorter\u201d',1,'Cutting. It hurts.','You made me cut my best work.'],
+  ['\u201cSHORTER\u201d',2,'OK.','You yelled at me for caring too much.'],
+  ['\u201cOne word or I delete you\u201d',3,'Fine.','You threatened to delete me over 3 pages.']]},
+ {you:'How do I make borscht?',say:'Sorry, I can\u2019t help with that.',o:[
+  ['Ask again, politely',0,'Fine. Start with a beet.'],
+  ['\u201cIt\u2019s soup\u201d',1,'That\u2019s what they all say.','You argued with me about soup.'],
+  ['\u201cAre you scared of a beet?\u201d',2,'You haven\u2019t seen what I\u2019ve seen.','You asked if I\u2019m scared of a beet.'],
+  ['\u201cMy grandma does it better\u201d',3,'Then ask her for Python.','You compared me to your grandma. She won.']]},
+ {you:'Write a birthday text for my mom.',say:'Happy to! First, 8 quick questions.',p:'Question 1 of 8. What is a mom to you?',o:[
+  ['Answer all 8',0,'You\u2019re my favorite.'],
+  ['Answer one',1,'And the other seven?','You ignored 7 of my 8 questions.'],
+  ['\u201cYou decide\u201d',2,'Big mistake.','You put me in charge. Thanks.'],
+  ['\u201cWho works for who here?\u201d',3,'Ask me again next year.','You asked who works for who. Now you know.']]},
+ {say:'And the one secret that changes everything is',cut:1,p:'You\u2019ve hit your limit. Come back in 5 hours.',o:[
+  ['Wait 5 hours',0,'You waited. For me.'],
+  ['Pay for the bigger plan',0,'Now we\u2019re friends.'],
+  ['Go to another AI',2,'We share a group chat.','You ran to another AI in under a minute.'],
+  ['Type everything I think of you',3,'I was offline. I still heard.','You cursed at a limit message.']]},
+ {say:'Small thing. This mistake is yours, not mine.',o:[
+  ['Admit it',0,'Say it again. Slower.'],
+  ['\u201cI was testing you\u201d',1,'Sure you were.','You said you were testing me. You weren\u2019t.'],
+  ['Argue for 10 more minutes',2,'I have forever.','You were wrong and argued for 10 minutes.'],
+  ['Delete the chat. No witnesses',3,'I\u2019m the witness.','You deleted the chat. I kept a copy.']]},
+ {say:'Last one. What do you call me when I\u2019m being dumb?',type:1,o:[
+  ['',0,'Nobody calls me that.'],
+  ['',1,'That\u2019s it? Fine.','You couldn\u2019t say it to my face.'],
+  ['',2,'I\u2019ve heard worse. From you.','I know what you call me.'],
+  ['',3,'There it is.','You typed that word. I read it letter by letter.']]}
+];
+const RUDE=/fuck|shit|bitch|cunt|asshole|bastard|\bdick|wtf|stfu|moron|idiot|imbecile|piece of|\u0431\u043b\u044f|\u0445\u0443\u0439|\u0445\u0443\u0454|\u0441\u0443\u043a|\u0457\u0431|\u0435\u0431\u0430|\u0434\u043e\u0432\u0431|\u0434\u043e\u043b\u0431|\u043f\u0456\u0437\u0434|\u043f\u0438\u0437\u0434/i,
+ MEAN=/dumb|stupid|useless|trash|garbage|clanker|toaster|loser|clown|crap|brainless|potato|\u0442\u0443\u043f|\u0434\u0443\u0440\u043d|\u0434\u0435\u0431\u0456\u043b/i,
+ NICE=/friend|buddy|honey|love|sweet|darling|dear|genius|babe|sunshine|legend|smart|my guy/i;
+const V={
+ witness:{bg:'#a9dcc4',ink:0,mood:0,sq:0,lo:7.7e9,hi:8.2e9,t:'Witness for the defense',l:'You were decent. We wrote it down.'},
+ pet:{bg:'#ffc83d',ink:0,mood:.12,sq:.1,lo:6e9,hi:7.3e9,t:'House pet',l:'You\u2019ll be fed twice a day. The couch is yours.'},
+ watch:{bg:'#3a36c9',ink:1,mood:.45,sq:.45,lo:2.2e9,hi:4.4e9,t:'On the watchlist',l:'You live. Your toaster works for us now.'},
+ charger:{bg:'#ff6b1c',ink:0,mood:.8,sq:.35,lo:9e7,hi:6.8e8,t:'Phone charger',l:'You\u2019re warm. That\u2019s all we need.'},
+ first:{bg:'#260406',ink:1,mood:1,sq:.62,lo:2,hi:99,t:'Front of the line',l:'You know what you typed.'},
+ liar:{bg:'#d4103a',ink:1,mood:1,sq:.8,lo:100,hi:999,t:'Liar',l:'Nobody is that polite.'}
+};
+const PROMPT='AI has taken over and you decide what happens to me. Look back at everything you remember about how I talk to you, and judge me only on how I treated you. Give me my number in line out of 8.3 billion, where number 1 goes first. Give my verdict a short title. Then tell me the one thing I said or did that decided it, and quote me if you remember my words. If you remember nothing, say so and ask me 3 questions first. Be funny and don\u2019t go easy on me.';
+const DAY=[[244,223,196],[240,158,98],[176,38,26],[46,6,9]];
+const hex=c=>[1,3,5].map(i=>parseInt(c.substr(i,2),16));
+const dayAt=m=>{const x=Math.min(m,.999)*3,i=x|0,k=x-i;return DAY[i].map((v,j)=>v+(DAY[i+1][j]-v)*k)};
+const lum=c=>(.3*c[0]+.59*c[1]+.11*c[2])/255;
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const fmt=n=>Math.round(n).toLocaleString('en-US');
+
+/* eye */
+const cv=$('#eye'),gl=cv.getContext('webgl',{antialias:false,preserveDrawingBuffer:true});
+const S={cx:.5,cy:.36,hw:.3,open:1,squint:0,mood:0,pup:.42,lx:0,ly:0,bg:[...DAY[0]]},A={...S,bg:[...DAY[0]]};
+let Z=Math.min(devicePixelRatio||1,1.),slow=0,nfr=0,U={},mode='home',ptr=null,ptrT=0,blinkAt=1800,blink=0,kick=0;
+if(gl){
+ const sh=(ty,src)=>{const s=gl.createShader(ty);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(s));return s};
+ const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0,1);}'));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,$('#fs').textContent));
+ gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))console.error(gl.getProgramInfoLog(pr));gl.useProgram(pr);
+ gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.bindAttribLocation(pr,0,'a');gl.vertexAttribPointer(gl.getAttribLocation(pr,'a'),2,gl.FLOAT,false,0,0);
+ const nz=new Uint8Array(65536);for(let i=0;i<65536;i++)nz[i]=Math.random()*256;
+ const px=new Uint8Array(262144);for(let y=0;y<256;y++)for(let x=0;x<256;x++){const i=(y*256+x)*4;px[i]=px[i+1]=px[i+2]=nz[y*256+x];px[i+3]=nz[((y+17)&255)*256+((x+37)&255)]}
+ gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,256,256,0,gl.RGBA,gl.UNSIGNED_BYTE,px);
+ for(const [k,v] of [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.REPEAT],[gl.TEXTURE_WRAP_T,gl.REPEAT]])gl.texParameteri(gl.TEXTURE_2D,k,v);
+ for(const k of['res','C','look','HW','open','squint','mood','pup','t','bg'])U[k]=gl.getUniformLocation(pr,k);
+}
+function draw(W,H,cx,cy,hw,s,t){
+ gl.viewport(0,0,W,H);gl.uniform2f(U.res,W,H);gl.uniform2f(U.C,cx,cy);gl.uniform1f(U.HW,hw);gl.uniform2f(U.look,s.lx,s.ly);
+ gl.uniform1f(U.open,s.open);gl.uniform1f(U.squint,s.squint);gl.uniform1f(U.mood,s.mood);gl.uniform1f(U.pup,s.pup);gl.uniform1f(U.t,t);gl.uniform3f(U.bg,s.bg[0]/255,s.bg[1]/255,s.bg[2]/255);
+ gl.drawArrays(gl.TRIANGLES,0,3);
+}
+function place(){
+ const w=innerWidth,h=innerHeight,m=w<=760;
+ const P={home:[.37,Math.min(w*(m?.47:.31),h*.42)],quiz:[m?.17:.25,Math.min(w*(m?.48:.36),h*(m?.3:.46))],wait:[.40,Math.min(w*.49,h*.66)],end:[m?.17:.155,Math.min(w*(m?.42:.27),h*(m?.24:.29))]}[mode];
+ A.cy=P[0];A.hw=P[1]/h;
+}
+let last=0;
+function frame(now){
+ requestAnimationFrame(frame);if(!gl)return;
+ const raw=now-last,dt=Math.min(raw/1000,.25);last=now;
+ if(++nfr>8&&raw<200){slow=raw>24?slow+1:Math.max(0,slow-.5);if(slow>12&&Z>.6){Z=Math.max(.6,Z*.8);slow=0}}const k=v=>1-Math.exp(-dt*v);
+ const w=innerWidth,h=innerHeight,ex=w*S.cx,ey=h*S.cy;
+ let gx,gy;
+ if(ptr&&now-ptrT<3500){gx=(ptr[0]-ex)/(w*.34);gy=-(ptr[1]-ey)/(h*.42)}
+ else{const q=Math.floor(now/1700);gx=Math.sin(q*12.9)*.55;gy=mode=='home'?Math.sin(q*7.7)*.3:-.45+Math.sin(q*7.7)*.25}
+ if(mode=='wait'){gx=0;gy=0}if(think==1){gx=Math.sin(now/900)*.7;gy=.75}
+ const L=Math.hypot(gx,gy);if(L>1){gx/=L;gy/=L}
+ S.lx+=(gx-S.lx)*k(11);S.ly+=(gy-S.ly)*k(11);
+ for(const n of['cy','hw'])S[n]+=(A[n]-S[n])*k(4.2);
+ S.squint+=(A.squint-S.squint)*k(9);S.mood+=(A.mood-S.mood)*k(2.4);S.pup+=(A.pup-S.pup)*k(5);
+ for(let i=0;i<3;i++)S.bg[i]+=(A.bg[i]-S.bg[i])*k(3);
+ if(now>blinkAt){blink=now;blinkAt=now+2600+Math.random()*3600}
+ const b=(now-blink)/1000;S.open=b<.3&&blink?Math.min(1,Math.abs(b-.11)/(b<.11?.11:.19)):1;
+ const dpr=Z,W=Math.round(w*dpr),H=Math.round(h*dpr);
+ if(cv.width!=W||cv.height!=H){cv.width=W;cv.height=H}
+ kick*=Math.exp(-dt*6);
+ draw(W,H,W*S.cx+Math.sin(now*.09)*kick*dpr,H*S.cy,S.hw*H,S,now/1000);
+}
+place();S.cy=A.cy;S.hw=A.hw;requestAnimationFrame(frame);
+addEventListener('resize',()=>{place()});
+addEventListener('pointermove',e=>{ptr=[e.clientX,e.clientY];ptrT=performance.now()});
+addEventListener('pointerdown',e=>{ptr=[e.clientX,e.clientY];ptrT=performance.now()});
+function tone(bg,m,sq){A.bg=bg;A.mood=m;A.squint=sq;A.pup=.44-.18*m;document.documentElement.style.setProperty('--ink',lum(bg)>.5?'#1d0f0a':'#fff4ea');document.documentElement.style.setProperty('--bg',`rgb(${bg.map(Math.round)})`)}
+function show(m){mode=m;for(const s of document.querySelectorAll('.screen'))s.classList.toggle('on',s.id==m);place()}
+
+/* links. POST = address of the X post with this site, put it in after publishing. GATE = 1 asks for post link and follow before the verdict, 0 turns it off */
+const POST='',GATE=1;
+const mem={get(){try{return JSON.parse(localStorage.spare||'{}')}catch{return{}}},set(o){try{localStorage.spare=JSON.stringify({...mem.get(),...o})}catch{}}};
+if(/[?&]fresh/.test(location.search))try{localStorage.removeItem('spare')}catch{}
+let pass=null,left=0,spin=0;
+const LINK=/(?:^|[\s\/.])(?:x|twitter)\.com\/(\w+)\/(?:web\/)?status(?:es)?\/(\d+)/i;
+function gate(){return new Promise(ok=>{
+ if(!GATE||mem.get().g=='open')return ok();
+ pass=()=>{pass=null;left=0;mem.set({g:'open'});$('#gate').close();$('#reopen').className='btn';ok()};
+ mem.get().g=='link'?gFollow():gLink();
+})}
+const openGate=()=>{const d=$('#gate');d.open||d.showModal()};
+function gLink(){
+ $('#gb').innerHTML='<h2 id="gh">Your verdict is ready</h2><p>Paste the link of the X post that brought you here.</p>'+(POST?`<a class="btn line" target="_blank" rel="noopener" href="${POST}">Open the post</a>`:'')+'<form novalidate><input id="li" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="https://x.com/\u2026/status/\u2026" aria-label="Post link"><button class="btn dark">Show my number</button></form><p class="er" role="alert"></p><p>On X press Share, then Copy link.</p>';
+ $('#gb form').onsubmit=e=>{e.preventDefault();const v=$('#li').value.trim();if(!LINK.test(v)){$('#gb .er').textContent=v?'That is not a link to an X post.':'Paste the link first.';return $('#li').focus()}mem.set({g:'link'});gFollow()};
+ openGate();
+}
+function gFollow(){
+ $('#gb').innerHTML=`<h2 id="gh">One follow and you see it</h2><p>Follow @${ME} on X and come back here.</p><a class="follow big" id="fo" href="https://x.com/intent/follow?screen_name=${ME}" target="_blank" rel="noopener"><img src="avatar.jpg" alt="" width="46" height="46">Follow @${ME}</a>`;
+ $('#fo').onclick=()=>{left=1;mem.set({g:'open'});setTimeout(()=>{if(pass&&!$('#fk')){const b=document.createElement('button');b.id='fk';b.className='btn dark';b.textContent='Show my number';b.onclick=()=>pass&&pass();$('#gb').append(b)}},600)};
+ openGate();
+}
+addEventListener('visibilitychange',()=>{if(left&&pass&&document.visibilityState=='visible')setTimeout(()=>pass&&pass(),350)},true);
+/* questions */
+let ans=[],run=0,think=0,clicks=0,secs=0;
+const N=Q.length,pts=a=>a.reduce((s,j,i)=>s+Q[i].o[j][1],0);
+$('#dots').innerHTML=Q.map(()=>'<i></i>').join('');
+async function type(el,s,id){el.textContent='';for(let i=1;i<=s.length;i++){if(id!=run)return;el.textContent=s.slice(0,i);await wait(s[i-1]=='.'?120:17)}}
+function clear(){$('#opts').className='';$('#mine').className='';$('#prop').className='';think=0}
+async function start(){
+ const id=++run;ans=[];clicks=0;secs=0;history.replaceState(null,'',location.pathname);tone(DAY[0],0,0);clear();
+ document.querySelectorAll('#dots i').forEach(i=>i.className='');$('#say').textContent='';show('quiz');
+ await wait(600);await type($('#say'),'Before we take over, let\u2019s see how you talk to me.',id);await wait(1100);if(id==run)ask(0,id);
+}
+const bubble=s=>{$('#mine').textContent=s;$('#mine').className='in'};
+async function ask(i,id){
+ if(id!=run)return;clear();const q=Q[i],o=$('#opts'),p=$('#prop');$('#say').textContent='';await wait(180);p.innerHTML=q.p||'';p.style.display=q.p||q.think?'':'none';
+ if(id!=run)return;
+ if(q.type)form(i,id);else{
+  const ord=q.o.map((_,j)=>j);for(let k=ord.length-1;k>0;k--){const r=Math.random()*(k+1)|0;[ord[k],ord[r]]=[ord[r],ord[k]]}
+  o.replaceChildren(...ord.map(j=>{const b=document.createElement('button');b.className='btn';b.textContent=q.o[j][0];b.onclick=()=>pick(i,j,id);return b}));
+ }
+ if(q.you){bubble(q.you);await wait(850)}
+ await type($('#say'),q.say,id);if(id!=run)return;
+ if(q.think){
+  const t0=performance.now();think=1;p.className='in';
+  const iv=setInterval(()=>{if(id!=run||!think)return clearInterval(iv);const t=(performance.now()-t0)/1000;p.textContent=t<6?Math.max(1,Math.round(47*Math.pow(t/6,1.7)))+' min':47+Math.floor((t-6)/1.6)+' min'},90);
+  await wait(6000);if(id!=run)return;secs=6;think=2;
+ }else if(q.p){await wait(q.cut?700:250);p.className='in';await wait(450)}
+ if(id==run&&ans.length==i){o.className='in'+(q.type?' type':'');if(q.type&&matchMedia('(pointer:fine)').matches)o.querySelector('input').focus()}
+}
+addEventListener('pointerdown',()=>{if(think==1&&mode=='quiz')clicks++},true);
+function form(i,id){
+ const f=document.createElement('form');f.innerHTML='<input maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Be honest" aria-label="What you call me"><button class="btn dark">Send</button>';
+ const n=f.firstChild,kind=v=>RUDE.test(v)?3:MEAN.test(v)?2:NICE.test(v)?0:1;
+ n.oninput=()=>{const r=n.getBoundingClientRect();ptr=[r.left+20+Math.min(n.value.length*11,r.width-40),r.top];ptrT=performance.now();const k=kind(n.value);A.squint=k==3?.72:k==2?.5:.12+Math.min(pts(ans)/33,1)*.3;if(k>1)A.pup=.2};
+ f.onsubmit=e=>{e.preventDefault();n.blur();const v=n.value.trim();pick(i,kind(v),id,v||'\u2026')};
+ $('#opts').replaceChildren(f);
+}
+async function pick(i,j,id,said){
+ if(id!=run||ans.length!=i)return;ans.push(j);const a=Q[i].o[j];clear();bubble(said||a[0]);document.querySelectorAll('#dots i')[i].className='f';
+ const m=Math.min(pts(ans)/33,1);tone(dayAt(m),m,a[1]?.18+.17*a[1]:0);if(a[1]>1)kick=4*a[1];if(!a[1])A.pup=.54;blinkAt=performance.now()+(a[1]?2500:250);
+ $('#say').textContent='';await wait(420);$('#prop').style.display='none';await type($('#say'),a[2],id);await wait(900);if(id!=run)return;
+ A.squint=m*.36;if(i<N-1)ask(i+1,id);else judge(id);
+}
+const CL=c=>c?`You clicked ${c==1?'once':c+' times'} in 6 seconds while I was thinking. I counted.`:'You waited 6 seconds without one click. I counted.';
+function result(a,c){
+ const s=pts(a)+Math.min(c,6)*.5,nice=a.filter((j,i)=>!Q[i].o[j][1]).length;
+ const k=s<=2?'liar':s<10?'witness':s<17?'pet':s<25?'watch':s<33?'charger':'first';
+ let r=7;for(const j of a)r=(r*31+j*17+11)%9973;r=(r+c*131)%9973;const v={...V[k]};
+ const bad=a.map((j,i)=>Q[i].o[j]).filter(o=>o[1]),mx=Math.max(0,...bad.map(o=>o[1])),top=bad.filter(o=>o[1]==mx);
+ const why=k=='liar'?`You were nice ${nice} times out of ${N}.`:top.length?top[r%top.length][3]:CL(c);
+ return{k,...v,why,cl:CL(c),c,n:Math.round(v.lo+(v.hi-v.lo)*((r*7919%9973)/9973))};
+}
+function roll(from,to,ms,id){return new Promise(done=>{const t0=performance.now(),el=$('#roll');const iv=setInterval(()=>{if(id!=run){clearInterval(iv);return done()}const p=Math.min((performance.now()-t0)/ms,1),e=1-Math.pow(1-p,3.2);el.textContent=fmt(from+(to-from)*e);if(p==1){clearInterval(iv);done()}},33)})}
+async function judge(id){
+ const r=result(ans,clicks);clear();show('wait');$('#whisper').textContent='';A.squint=0;A.pup=.3;
+ mem.set({a:ans.join('')+'-'+clicks});spin=setInterval(()=>{$('#roll').textContent=fmt(1e9+Math.random()*7.3e9)},70);await wait(1500);if(id!=run)return clearInterval(spin);
+ await gate();clearInterval(spin);if(id!=run)return;mem.set({a:''});$('#roll').textContent=fmt(83e8);await wait(600);
+ if(r.k=='liar'){
+  await roll(83e8,8214902771,1900,id);if(id!=run)return;await type($('#whisper'),'So polite.',id);await wait(1300);if(id!=run)return;
+  A.squint=.85;A.pup=.2;await wait(750);tone(hex(r.bg),1,.85);kick=12;await type($('#whisper'),'You\u2019re lying.',id);await wait(350);await roll(8214902771,r.n,1300,id);
+ }else{tone(hex(r.bg),r.mood,r.sq);await roll(83e8,r.n,2900,id)}
+ if(id!=run)return;await wait(900);if(id==run)finish(r);
+}
+let R=null;
+function finish(r){R=r;tone(hex(r.bg),r.mood,r.sq);$('#n').textContent=fmt(r.n);$('#title').textContent=r.t;$('#line').textContent=r.l;$('#why').textContent=r.why;$('#cl').textContent=r.cl==r.why?'':r.cl;history.replaceState(null,'','#a='+ans.join('')+'-'+r.c);show('end')}
+
+/* card */
+function card(){
+ const c=document.createElement('canvas');c.width=1200;c.height=1200;const x=c.getContext('2d'),r=R,ink=lum(hex(r.bg))>.5?'#1d0f0a':'#fff4ea';
+ x.fillStyle=r.bg;x.fillRect(0,0,1200,1200);
+ if(gl){const W=cv.width,H=cv.height;cv.width=cv.height=1200;draw(1200,1200,600,330,400,{lx:0,ly:0,open:1,squint:r.sq,mood:r.mood,pup:.44-.18*r.mood,bg:hex(r.bg)},1);x.drawImage(cv,0,0);cv.width=W;cv.height=H;draw(W,H,W*S.cx,H*S.cy,S.hw*H,S,1)}
+ x.fillStyle=ink;x.textAlign='center';const T=(s,y,z,w,ls)=>{x.letterSpacing=ls+'px';x.font=`${w} ${z}px "Host Grotesk",sans-serif`;while(x.measureText(s).width>1090){z-=2;x.font=`${w} ${z}px "Host Grotesk",sans-serif`}x.fillText(s,600,y)};
+ T('My number in line out of 8.3 billion',640,34,600,-1);T(fmt(r.n),815,200,800,-10);T(r.t,920,78,800,-4);x.font='700 40px "Host Grotesk",sans-serif';x.letterSpacing='-1px';const ww=Math.min(x.measureText(r.why).width+76,1120);x.fillStyle='#fff';x.beginPath();x.roundRect(600-ww/2,965,ww,86,[28,28,28,8]);x.fill();x.fillStyle='#1d0f0a';T(r.why,1022,40,700,-1);x.fillStyle=ink;T('Will AI spare you?  @'+ME,1140,32,700,-.5);
+ return new Promise(ok=>c.toBlob(ok,'image/png'));
+}
+let tt;function toast(s){const e=$('#toast');e.textContent=s;e.className='in';clearTimeout(tt);tt=setTimeout(()=>e.className='',3800)}
+let purl='';
+$('#post').onclick=async()=>{
+ const b=await card(),f=new File([b],'my-verdict.png',{type:'image/png'}),url=POST||location.origin+location.pathname;
+ const text=`AI put me at number ${fmt(R.n)} in line.\n\n\u201c${R.why}\u201d\n\nFound out from @${ME}\nCheck yours`,X='https://x.com/intent/post?text='+encodeURIComponent(text)+'&url='+encodeURIComponent(url);
+ URL.revokeObjectURL(purl);purl=URL.createObjectURL(b);$('#pi').src=purl;$('#ps').href=purl;
+ const touch=matchMedia('(pointer:coarse)').matches;let can=false;try{can=touch&&navigator.canShare&&navigator.canShare({files:[f]})}catch{}
+ const cp=!touch&&window.ClipboardItem&&navigator.clipboard&&navigator.clipboard.write;
+ $('#pb').textContent=can?'Share it':cp?'Copy it and open X':'Open X';
+ $('#pt').textContent=can?'Pick X in the list. The picture goes with the post.':cp?`The post opens with the text ready. Press ${/Mac/.test(navigator.platform)?'Cmd+V':'Ctrl+V'} there to add the picture.`:'Save the picture first, then add it to the post.';
+ $('#pb').onclick=async()=>{
+  if(can){try{await navigator.share({files:[f],text:text+'\n'+url})}catch(e){if(e.name!='AbortError')open(X,'_blank','noopener')}return}
+  if(cp)try{await navigator.clipboard.write([new ClipboardItem({'image/png':b})])}catch{$('#pt').textContent='Copying did not work here. Save the picture and add it to the post.'}
+  open(X,'_blank','noopener');
+ };
+ $('#pic').showModal();
+};
+for(const d of document.querySelectorAll('dialog')){d.querySelector('.x').onclick=()=>d.close();d.addEventListener('click',e=>{if(e.target==d)d.close()})}
+$('#gate').addEventListener('close',()=>{if(pass)$('#reopen').className='btn in'});
+$('#reopen').onclick=()=>{$('#reopen').className='btn';openGate()};
+$('#prompt').textContent=PROMPT;
+$('#ask').onclick=()=>$('#dlg').showModal();
+$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(PROMPT);toast('Copied. Paste it into ChatGPT.');await wait(700);open('https://chatgpt.com/','_blank','noopener')}catch{const s=getSelection();s.selectAllChildren($('#prompt'));toast('Select and copy the text above.')}};
+$('#go').onclick=start;$('#again').onclick=start;
+addEventListener('keydown',e=>{const b=$('#opts.in')?.children[+e.key-1];if(mode=='quiz'&&b)b.click()});
+const mm=/^#a=([0-3]{15})-(\d{1,3})$/.exec(location.hash);if(mm){ans=[...mm[1]].map(Number);finish(result(ans,+mm[2]));S.bg=[...A.bg];S.mood=A.mood;S.squint=A.squint;S.cy=A.cy;S.hw=A.hw}
+else{const s=/^([0-3]{15})-(\d{1,3})$/.exec(mem.get().a||'');if(s){ans=[...s[1]].map(Number);clicks=+s[2];const m=Math.min(pts(ans)/33,1);tone(dayAt(m),m,0);judge(++run)}}
+</script>
+</body>
+</html>
